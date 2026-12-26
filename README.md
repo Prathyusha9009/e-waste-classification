@@ -1,51 +1,34 @@
-📦 E-Waste Image Classification Using EfficientNetV2B0 (AICTE Edunet Internship - Week 1)
+# E-Waste Image Classification
 
-🔍 Problem Statement
-Electronic waste (e-waste) is a growing concern. Manual sorting is inefficient and error-prone. This project uses **EfficientNetV2B0 with Transfer Learning** to automatically classify 10 types of e-waste based on image data, helping automate the sorting process.
+Classifies photos of electronic waste into 10 categories to support sorting for recycling.
+Built during the AICTE / Edunet Foundation internship.
 
-🎯 Project Objective
-Build a lightweight, efficient, and accurate image classification model that:
-- Uses transfer learning (EfficientNetV2B0)
-- Classifies images into 10 e-waste categories
-- Deploys a live demo using **Gradio**
+**Classes:** Battery, Keyboard, Microwave, Mobile, Mouse, PCB, Player, Printer, Television, Washing Machine
 
+## Approach
+- EfficientNetV2B0 pretrained on ImageNet, 128×128 input
+- Augmentation: flip, rotation, zoom
+- Stage 1 trains the new head; stage 2 fine-tunes the upper backbone layers at a low learning rate
+- Early stopping on validation loss
+- Exact duplicate images across splits are removed before training
 
-📁 Dataset Used
-- **Source**: [Kaggle E-Waste Image Dataset](https://www.kaggle.com/datasets/akshat103/e-waste-image-dataset)
-- **Classes**: PCB, Player, Battery, Microwave, Mobile, Mouse, Printer, Television, Washing Machine, Keyboard
-- **Structure**:
-dataset
-  ├── train
-  ├── validation
-  └── test
+## Dataset
+[E-Waste Image Dataset](https://www.kaggle.com/datasets/akshat103/e-waste-image-dataset): 3,000 images (2,400 train, 300 validation, 300 test).
 
-🛠️ Tools & Libraries
-- Python
-- TensorFlow + Keras
-- EfficientNetV2B0 (Transfer Learning)
-- Matplotlib
-- Gradio (for live prediction demo)
+## Run
+```bash
+pip install -r requirements.txt
+unzip "E-Waste classification dataset.zip"
+python train.py --data modified-dataset
+python app.py
+```
 
+## Results
+Run `train.py`, then copy the test accuracy here from `reports/classification_report.txt`.
 
-🔧 Week 1 Work Done
-- Implemented EfficientNetV2B0 model
-- Resized images to `128x128` for lightweight training
-- Added `Dropout` and `EarlyStopping` to prevent overfitting
-- Froze first 100 layers for efficient transfer learning
-- Created a Gradio interface for live testing
+![Confusion matrix](reports/confusion_matrix.png)
+![Training curves](reports/training_curves.png)
 
-📈 Results
-- Achieved high test accuracy (~96%)
-- Model generalizes well across all 10 classes
-- Ready for deployment & extension in Week 2
-
-🚀 Run the Notebook
-1. Clone or download the repo
-2. Open `week1_EWaste_Classification.ipynb` in Jupyter Notebook
-3. Ensure you have the dataset in `dataset/train`, `dataset/validation`, `dataset/test`
-4. Run all cells to train and evaluate the model
-5. Test your model with the Gradio app
-
-
-
-
+## Limitations
+- Any image is assigned to one of the 10 classes, even if it is not e-waste.
+- The test set is small (about 30 images per class), and only byte-identical duplicates are removed.
