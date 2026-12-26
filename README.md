@@ -1,7 +1,8 @@
 # E-Waste Image Classification
 
-Classifies photos of electronic waste into 10 categories to support sorting for recycling.
-Built during the AICTE / Edunet Foundation internship.
+Classifies photos of electronic waste into 10 categories to support sorting for recycle.
+
+live demo: https://e-waste-classification-zt9jcjmxxdcbajcckzgodz.streamlit.app/
 
 **Classes:** Battery, Keyboard, Microwave, Mobile, Mouse, PCB, Player, Printer, Television, Washing Machine
 
