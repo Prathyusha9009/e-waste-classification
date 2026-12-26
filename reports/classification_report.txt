@@ -1,0 +1,16 @@
+                 precision    recall  f1-score   support
+
+        Battery      0.885     0.767     0.821        30
+       Keyboard      0.903     0.933     0.918        30
+      Microwave      0.931     0.900     0.915        30
+         Mobile      0.935     0.967     0.951        30
+          Mouse      0.938     1.000     0.968        30
+            PCB      0.844     0.900     0.871        30
+         Player      0.818     0.900     0.857        30
+        Printer      0.900     0.900     0.900        30
+     Television      1.000     0.867     0.929        30
+Washing Machine      0.967     0.967     0.967        30
+
+       accuracy                          0.910       300
+      macro avg      0.912     0.910     0.910       300
+   weighted avg      0.912     0.910     0.910       300
